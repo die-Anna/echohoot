@@ -1,0 +1,32 @@
+; PDM-Mikrofon lesen. Seitenausgang = CLOCK, Eingang = DATA.
+; SELECT liegt auf GND: das Mikro legt DATA bei der fallenden Flanke an,
+; wir lesen bei der steigenden (Datenblatt: tDD 18–40 ns, halbe Periode 163 ns).
+; Zwei Befehle je Takt, gleich lang -> Tastverhältnis genau 50 %.
+
+.program pdm_mic
+.side_set 1
+.wrap_target
+    nop          side 0
+    in pins, 1   side 1
+.wrap
+
+% c-sdk {
+static inline void pdm_mic_program_init(PIO pio, uint sm, uint offset,
+                                        uint clk_pin, uint data_pin, uint16_t div) {
+    pio_sm_config c = pdm_mic_program_get_default_config(offset);
+    sm_config_set_sideset_pins(&c, clk_pin);
+    sm_config_set_in_pins(&c, data_pin);
+    // früheste Bits landen oben im Wort (MSB zuerst), Autopush alle 32 Bits
+    sm_config_set_in_shift(&c, false, true, 32);
+    sm_config_set_fifo_join(&c, PIO_FIFO_JOIN_RX);
+    sm_config_set_clkdiv_int_frac(&c, div, 0);
+
+    pio_gpio_init(pio, clk_pin);
+    // RP2350: Pads sind nach dem Reset isoliert, erst die Funktionswahl hebt das auf
+    pio_gpio_init(pio, data_pin);
+    gpio_pull_down(data_pin);
+    pio_sm_set_consecutive_pindirs(pio, sm, clk_pin, 1, true);
+    pio_sm_set_consecutive_pindirs(pio, sm, data_pin, 1, false);
+    pio_sm_init(pio, sm, offset, &c);
+}
+%}

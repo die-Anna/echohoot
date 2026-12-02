@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Verzierung: Sichelmond mit zwei Sternen -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="36dp"
+    android:height="24dp"
+    android:viewportWidth="36"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/verzierung"
+        android:pathData="M16,3a9,9 0 1,0 6,15a10,10 0 0,1 -6,-15zM28,3l1,2.5l2.5,1l-2.5,1l-1,2.5l-1,-2.5l-2.5,-1l2.5,-1zM31,13l0.7,1.6l1.6,0.7l-1.6,0.7l-0.7,1.6l-0.7,-1.6l-1.6,-0.7l1.6,-0.7z" />
+</vector>

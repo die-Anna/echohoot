@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fernglas als volle Silhouette: zwei unten abgerundete Röhren, zwei Okulare oben und ein Steg dazwischen.
+     Ohne Löcher, damit es auch bei 16 sp noch als Fernglas zu erkennen ist. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/akzent"
+        android:pathData="M4,9h5a1,1 0 0,1 1,1v8a2,2 0 0,1 -2,2h-3a2,2 0 0,1 -2,-2v-8a1,1 0 0,1 1,-1zM15,9h5a1,1 0 0,1 1,1v8a2,2 0 0,1 -2,2h-3a2,2 0 0,1 -2,-2v-8a1,1 0 0,1 1,-1zM5,4h3a1,1 0 0,1 1,1v4h-5v-4a1,1 0 0,1 1,-1zM16,4h3a1,1 0 0,1 1,1v4h-5v-4a1,1 0 0,1 1,-1zM10,11h4v4h-4z" />
+</vector>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="symbol_hintergrund">#0F1446</color>
+
+    <!-- Nachtblaue Farbwelt, dieselbe wie in der Anleitung (assets/hilfe.html) -->
+    <color name="grund">#0B0F2A</color>
+    <color name="karte">#141A40</color>
+    <color name="knopf">#1E2656</color>
+    <color name="knopf_druck">#4037B6F6</color>
+    <color name="linie">#2A3266</color>
+    <color name="bernstein">#FFD54F</color>
+    <color name="text">#E6E8F2</color>
+    <color name="weiss">#FFFFFF</color>
+    <color name="leise">#9AA3C7</color>
+    <color name="akzent">#37B6F6</color>
+    <!-- Verzierung (Mond und Sterne) und Schiene des Hörfrequenz-Reglers: bewusst gedämpft, trägt keinen Text -->
+    <color name="verzierung">#5B6699</color>
+</resources>

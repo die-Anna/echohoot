@@ -1,0 +1,34 @@
+# Android / Gradle
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+captures/
+.cxx/
+*.apk
+*.aab
+
+# Pico
+firmware/build/
+firmware/build-docker/
+firmware/build-docker-hb/
+
+# Kotlin-Compiler (Sitzungsdateien)
+.kotlin/
+
+# Python
+__pycache__/
+*.pyc
+
+# Windows/Editor
+Thumbs.db
+.vscode/*.log
+
+# Signaturschlüssel gehören nie ins Repo
+*.jks
+*.keystore
+signatur.properties
+
+# Aufnahmen von firmware/tools/pc_test.py (WAV, meist im Arbeitsverzeichnis)
+/*.wav

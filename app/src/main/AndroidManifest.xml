@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-feature android:name="android.hardware.usb.host" android:required="false" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- Zuhören im Hintergrund: Vordergrunddienst für das USB-Gerät, Benachrichtigung, Prozessor wach halten -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <!-- Typ „location“ am Dienst: damit der Ort ab Android 10 auch bei dunklem Bildschirm weiterkommt (nur bei erteilter Standorterlaubnis und eingeschaltetem „Ort speichern“; sonst startet der Dienst nur mit „connectedDevice“) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Android verlangt für den Typ „connectedDevice“ im Manifest eine dieser Berechtigungen; sie ist harmlos und nicht gefährlich -->
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- enableOnBackInvokedCallback="false": Die App überschreibt onBackPressed (Zurück legt das Zuhören nur in den
+         Hintergrund). Mit dem Rückruf-Verfahren (Predictive Back) würde Android onBackPressed nicht mehr aufrufen. -->
+    <application
+        android:allowBackup="false"
+        android:enableOnBackInvokedCallback="false"
+        tools:targetApi="33"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/Thema">
+
+        <!-- configChanges: Jede nicht aufgeführte Änderung baut die Activity neu und beendet damit das Zuhören -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|locale|layoutDirection|fontScale|density|mcc|mnc|touchscreen|navigation|colorMode|fontWeightAdjustment|grammaticalGender"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
+                android:resource="@xml/usb_geraet" />
+        </activity>
+        <activity
+            android:name=".LogActivity"
+            android:exported="false"
+            android:label="Log"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".HilfeActivity"
+            android:exported="false"
+            android:label="Anleitung"
+            android:screenOrientation="portrait" />
+
+        <service
+            android:name=".HoerDienst"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice|location" />
+
+        <provider
+            android:name=".DateiProvider"
+            android:authorities="at.fledermaus.detektor.dateien"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+    </application>
+</manifest>

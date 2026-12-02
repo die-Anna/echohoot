@@ -49,18 +49,25 @@ schickt sie per USB ans Handy. Gelötet wird nichts, alles wird gesteckt. Das br
 
 ### 1. Firmware auf den Pico
 
-Zuerst bekommt der Pico seine Firmware, noch ohne Mikrofon. Gebaut wird sie aus dem Ordner `firmware`, entweder in
-VS Code mit der Erweiterung „Raspberry Pi Pico“ (Ordner `firmware` öffnen, Board `pico2`, SDK 2.2.0, „Compile“)
-oder mit Docker (PowerShell, Linux oder macOS, im Hauptordner):
+Zuerst bekommt der Pico seine Firmware, noch ohne Mikrofon. Lade
+[EchoHoot-firmware.uf2](https://github.com/die-Anna/echohoot/releases/latest/download/EchoHoot-firmware.uf2),
+halte die Taste BOOTSEL am Pico, steck ihn per USB an den PC und lass los. Er zeigt sich als Laufwerk `RP2350`;
+zieh die Datei dort hinein. Der Pico startet neu, seine LED blinkt langsam.
+
+<details>
+<summary>Firmware selbst bauen</summary>
+
+Aus dem Ordner `firmware`, entweder in VS Code mit der Erweiterung „Raspberry Pi Pico“ (Ordner `firmware` öffnen,
+Board `pico2`, SDK 2.2.0, „Compile“) oder mit Docker (PowerShell, Linux oder macOS, im Hauptordner):
 
 ```sh
 docker build -t fledermaus-pico firmware/docker
 docker run --rm -v "$PWD/firmware:/src" fledermaus-pico sh -c "cmake -S . -B build-docker -G Ninja && cmake --build build-docker"
 ```
 
-Dann die Taste BOOTSEL am Pico halten, ihn per USB an den PC stecken und loslassen. Er zeigt sich als Laufwerk
-`RP2350`: Die Datei `fledermaus_ep512.uf2` aus dem Build-Ordner (`firmware/build-docker` bzw. `firmware/build`)
-hineinziehen. Der Pico startet neu, seine LED blinkt langsam.
+Das Ergebnis heißt `fledermaus_ep512.uf2` und liegt in `firmware/build-docker` (bzw. `firmware/build`).
+
+</details>
 
 ### 2. Stecken
 
